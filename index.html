@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>视觉传达设计师简历</title>
+  <style>
+    :root {
+      --paper: #f0f1ed;
+      --ink: #101010;
+      --muted: #686862;
+      --line: #d7d7cf;
+      --soft: #fbfbf7;
+      --accent: #e63b2e;
+      --green: #d8e9df;
+      --yellow: #f2d453;
+      --blue: #cbdce9;
+      --radius: 0px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, transparent 0 11.95%, rgba(16,16,16,.045) 12% 12.08%, transparent 12.1% 100%),
+        linear-gradient(var(--paper), var(--paper));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      padding: 16px 0;
+      background: rgba(244,244,239,.86);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--ink);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .hero {
+      min-height: calc(100dvh - 94px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+      gap: 28px;
+      align-items: stretch;
+      padding: 26px 0 42px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      display: grid;
+      align-content: space-between;
+      gap: 48px;
+      min-height: 640px;
+    }
+
+    .kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .kicker span {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      background: rgba(251,251,247,.72);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(56px, 8.4vw, 126px);
+      line-height: .88;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .name-line {
+      display: block;
+      color: var(--accent);
+      font-size: .42em;
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, .42fr);
+      gap: 24px;
+      align-items: end;
+      margin-top: 12px;
+    }
+
+    .intro-text {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 34px);
+      line-height: 1.22;
+      font-weight: 700;
+    }
+
+    .intro-text em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .availability {
+      border-top: 2px solid var(--accent);
+      padding-top: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      min-height: 640px;
+      cursor: crosshair;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hero-visual:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .interaction-cue {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--ink);
+      background: rgba(240, 241, 237, .88);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      pointer-events: none;
+      mix-blend-mode: normal;
+    }
+
+    .interaction-cue::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(230, 59, 46, .36);
+      animation: pulseCue 1.8s ease-out infinite;
+    }
+
+    .poster-grid {
+      position: absolute;
+      inset: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1.1fr .75fr 1fr;
+      gap: 10px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .poster-cell {
+      border: 1px solid var(--ink);
+      padding: 14px;
+      display: flex;
+      align-items: flex-end;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      overflow: hidden;
+      will-change: transform, opacity;
+      transform-origin: center;
+    }
+
+    .poster-cell strong {
+      color: var(--ink);
+      display: block;
+      font-size: 24px;
+      line-height: .95;
+      margin-bottom: 8px;
+    }
+
+    .poster-cell:nth-child(1) {
+      grid-column: span 2;
+      background: var(--green);
+    }
+
+    .poster-cell:nth-child(2) {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .poster-cell:nth-child(3) {
+      grid-row: span 2;
+      background:
+        linear-gradient(90deg, var(--ink) 1px, transparent 1px),
+        linear-gradient(var(--ink) 1px, transparent 1px),
+        #fff;
+      background-size: 18px 18px;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 58px;
+      font-weight: 900;
+    }
+
+    .poster-cell:nth-child(4) {
+      grid-column: span 2;
+      background: #fff;
+    }
+
+    .poster-cell:nth-child(5) {
+      background: var(--blue);
+    }
+
+    .poster-cell:nth-child(6) {
+      grid-column: span 2;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .rotor {
+      position: absolute;
+      right: -64px;
+      bottom: -64px;
+      width: 220px;
+      height: 220px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(244,244,239,.72);
+      animation: rotateMark 18s linear infinite;
+    }
+
+    .rotor::before,
+    .rotor::after {
+      content: "";
+      position: absolute;
+      background: var(--ink);
+    }
+
+    .rotor::before {
+      width: 2px;
+      height: 160px;
+    }
+
+    .rotor::after {
+      width: 160px;
+      height: 2px;
+    }
+
+    .section {
+      padding: 86px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+
+    .section-index {
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(34px, 5.4vw, 82px);
+      line-height: .92;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr);
+      gap: 28px;
+    }
+
+    .profile-note {
+      background: var(--ink);
+      color: #fff;
+      padding: 28px;
+      min-height: 340px;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .profile-note p {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 46px);
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .profile-note span {
+      color: #d8d8d2;
+      line-height: 1.7;
+      max-width: 460px;
+    }
+
+    .profile-copy {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 22px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      line-height: 1.7;
+    }
+
+    .info-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-row b {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--ink);
+      border-left: 1px solid var(--ink);
+    }
+
+    .skill {
+      min-height: 260px;
+      padding: 18px;
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background: var(--soft);
+      display: grid;
+      align-content: space-between;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-6px);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .skill-number {
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .skill:hover .skill-number,
+    .skill:hover p {
+      color: #fff;
+    }
+
+    .skill h3 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.05;
+    }
+
+    .skill p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .works {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .work {
+      min-height: 330px;
+      background: var(--soft);
+      border: 1px solid var(--ink);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+      transition: border-color .25s ease, background-color .25s ease;
+      will-change: transform;
+    }
+
+    .work:hover {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .work:nth-child(1) { grid-column: span 7; }
+    .work:nth-child(2) { grid-column: span 5; }
+    .work:nth-child(3) { grid-column: span 6; }
+    .work:nth-child(4) { grid-column: span 6; }
+    .work:nth-child(5) { grid-column: span 4; }
+    .work:nth-child(6) { grid-column: span 4; }
+    .work:nth-child(7) { grid-column: span 4; }
+    .work:nth-child(8) { grid-column: span 4; }
+    .work:nth-child(9) { grid-column: span 4; }
+
+    .work-art {
+      position: relative;
+      min-height: 230px;
+      padding: 0;
+      display: flex;
+      align-items: flex-end;
+      background: #fff;
+    }
+
+    .work-art img,
+    .work-art video {
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work:nth-child(1) .work-art,
+    .work:nth-child(2) .work-art {
+      min-height: 560px;
+      background: var(--soft);
+    }
+
+    .work:nth-child(3) .work-art,
+    .work:nth-child(4) .work-art {
+      min-height: 380px;
+    }
+
+    .work:nth-child(5) .work-art,
+    .work:nth-child(6) .work-art,
+    .work:nth-child(7) .work-art,
+    .work:nth-child(8) .work-art,
+    .work:nth-child(9) .work-art {
+      min-height: 280px;
+    }
+
+    .work.poster .work-art {
+      background: #e9e7df;
+    }
+
+    .work.poster .work-art img {
+      object-fit: contain;
+      padding: 16px;
+      background: #e9e7df;
+    }
+
+    .video-fallback {
+      min-height: 280px;
+      width: 100%;
+      padding: 22px;
+      display: grid;
+      align-content: end;
+      background:
+        linear-gradient(135deg, rgba(230,59,46,.94) 0 34%, transparent 34%),
+        linear-gradient(90deg, var(--ink) 1px, transparent 1px),
+        linear-gradient(var(--ink) 1px, transparent 1px),
+        #fff;
+      background-size: auto, 22px 22px, 22px 22px, auto;
+      color: var(--ink);
+      font-size: clamp(42px, 5vw, 76px);
+      line-height: .88;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .work-body {
+      padding: 18px;
+      border-top: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .work-id {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .work h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.12;
+    }
+
+    .work p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .time-item {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) minmax(220px, .38fr);
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .time {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .time-item h3 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    .time-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .time-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .time-list li {
+      margin: 6px 0;
+    }
+
+    .tools {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .42fr);
+      gap: 28px;
+      align-items: end;
+      padding: 86px 0 32px;
+    }
+
+    .contact h2 {
+      font-size: clamp(48px, 8vw, 124px);
+      color: var(--accent);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      border-top: 1px solid var(--ink);
+      padding-top: 18px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    @keyframes rotateMark {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseCue {
+      0% { box-shadow: 0 0 0 0 rgba(230, 59, 46, .36); }
+      100% { box-shadow: 0 0 0 11px rgba(230, 59, 46, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rotor { animation: none; }
+      .interaction-cue::before { animation: none; }
+      .skill,
+      .work {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 1050px) {
+      .hero,
+      .profile-grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-visual {
+        min-height: 540px;
+      }
+
+      .skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .work:nth-child(n) {
+        grid-column: span 6;
+      }
+
+      .time-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 14px;
+      }
+
+      .nav {
+        position: relative;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-copy,
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .hero-bottom,
+      .section-head,
+      .info-row {
+        grid-template-columns: 1fr;
+      }
+
+      .poster-grid {
+        position: relative;
+        inset: auto;
+        grid-template-columns: 1fr 1fr;
+        min-height: 430px;
+      }
+
+      .poster-cell:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .poster-cell:nth-child(3) {
+        font-size: 38px;
+      }
+
+      .rotor {
+        display: none;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .skills,
+      .works {
+        grid-template-columns: 1fr;
+      }
+
+      .skill,
+      .work:nth-child(n) {
+        grid-column: auto;
+      }
+
+      .skill {
+        min-height: 210px;
+      }
+
+      .work-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .nav,
+      .rotor {
+        display: none;
+      }
+
+      .page {
+        padding: 0;
+      }
+
+      .section,
+      .hero {
+        break-inside: avoid;
+        min-height: auto;
+        padding: 28px 0;
+      }
+
+      .skill:hover,
+      .work:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav" aria-label="页面导航">
+      <a class="brand" href="#top">
+        <span class="brand-mark">VC</span>
+        <span>视觉传达设计师简历</span>
+      </a>
+      <div class="nav-links">
+        <a href="#profile">关于</a>
+        <a href="#skills">能力</a>
+        <a href="#works">作品</a>
+        <a href="#experience">经历</a>
+        <a href="#contact">联系</a>
+      </div>
+    </nav>
+
+    <main id="top">
+      <section class="hero" aria-label="个人介绍">
+        <div class="hero-copy">
+          <div class="kicker">
+            <span>Brand Identity</span>
+            <span>Typography</span>
+            <span>Packaging</span>
+            <span>Poster System</span>
+          </div>
+
+          <h1>
+            <span class="name-line">刘鑫宇</span>
+            Visual Communication Designer
+          </h1>
+
+          <div class="hero-bottom">
+            <p class="intro-text">
+              我将信息、图像与品牌语气组织成清晰而有记忆点的视觉系统，擅长从<em>概念策略</em>推进到<em>完整落地</em>。
+            </p>
+            <div class="availability">
+              四川大学锦江学院<br>
+              求职方向：视觉传达设计 / 品牌设计 / 包装设计<br>
+              联系方式：19828906075
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" tabindex="0" role="button" aria-label="互动作品索引，移动鼠标或点击查看版式动效">
+          <div class="interaction-cue">MOVE / TAP</div>
+          <div class="poster-grid">
+            <div class="poster-cell"><span><strong>01</strong>品牌视觉系统</span></div>
+            <div class="poster-cell"><span><strong>02</strong>包装与物料</span></div>
+            <div class="poster-cell">A+C</div>
+            <div class="poster-cell"><span><strong>03</strong>海报、版式、信息层级</span></div>
+            <div class="poster-cell"><span><strong>04</strong>字体与图形实验</span></div>
+            <div class="poster-cell"><span><strong>Portfolio</strong>Selected visual work</span></div>
+          </div>
+          <div class="rotor"></div>
+        </div>
+      </section>
+
+      <section class="section" id="profile">
+        <div class="section-head">
+          <div class="section-index">刘鑫宇 / 视觉方法</div>
+          <h2>把信息、图像和文化线索整理成可识别的视觉系统。</h2>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-note">
+            <p>把复杂内容变成可读、可感知、可传播的视觉结构。</p>
+              <span>作品覆盖海报视觉、书籍装帧、游戏主题插画与 UI 动效，整体偏向强版式、东方文化视觉与黑红灰系统化表达。</span>
+          </div>
+
+          <div class="profile-copy">
+            <div class="info-row">
+              <b>个人定位</b>
+              <span>四川大学锦江学院视觉传达设计方向，关注海报系统、书籍装帧、插画叙事、品牌识别与动态视觉。具备从概念设定、草图推演到成稿展示的完整项目意识。</span>
+            </div>
+            <div class="info-row">
+              <b>设计方法</b>
+              <span>先梳理信息关系，再建立视觉秩序；用网格、字体、图形、色彩与材质语言共同形成项目气质，避免停留在单纯装饰层面。</span>
+            </div>
+            <div class="info-row">
+              <b>适配岗位</b>
+              <span>品牌视觉设计、平面设计、包装设计、活动视觉、视觉内容设计、UI 视觉与设计实习生。</span>
+            </div>
+            <div class="info-row">
+              <b>软件工具</b>
+              <span>Adobe Illustrator / Photoshop / InDesign / Figma / C4D 或 Blender / Procreate。按你的实际技能替换。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-head">
+          <div class="section-index">能力范围</div>
+          <h2>从图形提取到成品展示，形成完整视觉表达。</h2>
+        </div>
+
+        <div class="skills">
+          <article class="skill">
+            <div class="skill-number">01</div>
+            <div>
+              <h3>品牌识别</h3>
+              <p>Logo 延展、辅助图形、色彩系统、基础 VI 规范与传播触点统一。</p>
+            </div>
+          </article>
+          <article class="skill">
+            <div class="skill-number">02</div>
+            <div>
+              <h3>版式设计</h3>
+              <p>海报、画册、简报、展板中的信息层级、阅读路径与节奏控制。</p>
+            </div>
+          </article>
+          <article class="skill">
+            <div class="skill-number">03</div>
+            <div>
+              <h3>包装视觉</h3>
+              <p>货架识别、系列化包装、材质表达、标签系统与开箱体验。</p>
+            </div>
+          </article>
+          <article class="skill">
+            <div class="skill-number">04</div>
+            <div>
+              <h3>字体图形</h3>
+              <p>中英文字体搭配、标题字处理、图形符号与视觉记忆点塑造。</p>
+            </div>
+          </article>
+          <article class="skill">
+            <div class="skill-number">05</div>
+            <div>
+              <h3>落地交付</h3>
+              <p>印刷文件整理、物料适配、线上传播尺寸与跨平台视觉一致性。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="works">
+        <div class="section-head">
+          <div class="section-index">作品索引</div>
+          <h2>作品精选，用画廊方式呈现你的视觉判断。</h2>
+        </div>
+
+        <div class="works">
+          <article class="work poster">
+            <div class="work-art">
+              <img src="assets/lion-dance-poster-final-01.jpg" alt="舞狮成品海报 01">
+            </div>
+            <div class="work-body">
+              <div class="work-id">W01</div>
+              <div>
+                <h3>《舞狮》传统文化海报 01</h3>
+                <p>以水墨肌理和红黑灰色彩表现舞狮的民俗张力，通过竖排文字、印章、日期与英文辅助信息形成传统文化海报系统。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work poster">
+            <div class="work-art">
+              <img src="assets/lion-dance-poster-final-02.jpg" alt="舞狮成品海报 02">
+            </div>
+            <div class="work-body">
+              <div class="work-id">W02</div>
+              <div>
+                <h3>《舞狮》传统文化海报 02</h3>
+                <p>采用更强的局部特写与左右信息分区，将舞狮形象的视觉冲击、非遗属性和节庆传播感结合在同一版面中。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work poster">
+            <div class="work-art">
+              <img src="assets/pop-art-scenery-poster-v2-thumb.jpg" alt="POP Art 风景海报">
+            </div>
+            <div class="work-body">
+              <div class="work-id">W03</div>
+              <div>
+                <h3>POP Art 风景海报</h3>
+                <p>将山水风景转译为波点、网格、粗黑描边和高饱和色块，探索传统景观图像与波普视觉语言的结合。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work poster">
+            <div class="work-art">
+              <img src="assets/spirited-away-poster-v2-thumb.jpg" alt="千与千寻主题海报">
+            </div>
+            <div class="work-body">
+              <div class="work-id">W04</div>
+              <div>
+                <h3>《千与千寻》主题海报</h3>
+                <p>以无脸男角色符号为核心，结合日文标题、深蓝色调和大面积留白，形成具有电影感的主题海报表达。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-art">
+              <img src="assets/book-design-01-thumb.jpg" alt="无人尽书籍装帧效果图">
+            </div>
+            <div class="work-body">
+              <div class="work-id">W05</div>
+              <div>
+                <h3>《无人生还》书籍装帧设计</h3>
+                <p>以红黑灰构成、圆形切割和大字排版建立悬疑感，完成封面、书脊、展开图与场景效果图展示。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-art">
+              <img src="assets/book-design-03-thumb.jpg" alt="书籍装帧系列陈列效果图">
+            </div>
+            <div class="work-body">
+              <div class="work-id">W06</div>
+              <div>
+                <h3>书籍装帧系列展示</h3>
+                <p>通过多本陈列与材质场景呈现成品质感，强调封面系统在真实阅读和陈列环境中的识别度。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-art">
+              <img src="assets/elden-ring-illustration-thumb.jpg" alt="Elden Ring 游戏主题插画">
+            </div>
+            <div class="work-body">
+              <div class="work-id">W07</div>
+              <div>
+                <h3>游戏主题线稿插画</h3>
+                <p>以高密度线条和动态构图表现角色冲突，展示叙事插画、结构塑造和黑白灰关系控制能力。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-art">
+              <img src="assets/dark-souls-illustration-thumb.jpg" alt="黑暗之魂主题插画">
+            </div>
+            <div class="work-body">
+              <div class="work-id">W08</div>
+              <div>
+                <h3>暗黑幻想插画练习</h3>
+                <p>围绕盔甲、武器和场景关系进行线稿表达，训练角色比例、前后景关系与画面节奏。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work">
+            <div class="work-art">
+              <video controls muted preload="metadata">
+                <source src="file:///C:/Users/%E5%88%98%E9%91%AB%E5%AE%87/Desktop/%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E5%93%81/ui.mp4" type="video/mp4">
+                UI Motion
+              </video>
+            </div>
+            <div class="work-body">
+              <div class="work-id">W09</div>
+              <div>
+                <h3>UI 动效设计</h3>
+                <p>通过界面节奏、转场和视觉反馈展示动态设计能力。视频文件较大，网页直接引用本机原始素材路径。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="section-head">
+          <div class="section-index">实践记录</div>
+          <h2>设计实践与项目经历，呈现从文化提取到视觉落地的过程。</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="time-item">
+            <div class="time">2025.09 至 2025.12</div>
+            <div>
+              <h3>传统文化文创视觉设计｜课程作业</h3>
+              <ul class="time-list">
+                <li>围绕三星堆、大足石刻、绵竹年画等传统文化元素进行视觉提取，完成文创产品设计方向构思。</li>
+                <li>使用 Photoshop / Illustrator 进行版式设计、色彩搭配、图形重构与视觉延展。</li>
+                <li>输出海报、包装展示图、文创周边效果图等作品，提升了对传统文化元素转化与商业视觉表达的能力。</li>
+              </ul>
+            </div>
+            <div class="tools">传统文化提取、文创视觉、海报、包装、周边效果图</div>
+          </article>
+
+          <article class="time-item">
+            <div class="time">2025.10 至 2026.01</div>
+            <div>
+              <h3>产品包装设计｜个人作品集项目</h3>
+              <ul class="time-list">
+                <li>完成饮品 / 日化类产品包装设计，包括包装正面视觉、展开图、三视图及外箱包装效果。</li>
+                <li>负责品牌元素整理、字体选择、色彩方案、信息层级排版与包装结构表现。</li>
+              </ul>
+            </div>
+            <div class="tools">包装正面、展开图、三视图、外箱效果、作品集页面</div>
+          </article>
+
+          <article class="time-item">
+            <div class="time">2024.09 至 2025.06</div>
+            <div>
+              <h3>校园志愿服务经历</h3>
+              <ul class="time-list">
+                <li>参与学校活动志愿服务，负责现场协助、秩序维护、物资整理及活动引导。</li>
+                <li>在团队协作中提升了沟通能力、执行能力和责任意识。</li>
+              </ul>
+            </div>
+            <div class="tools">活动协助、秩序维护、物资整理、团队沟通</div>
+          </article>
+
+          <article class="time-item">
+            <div class="time">教育背景</div>
+            <div>
+              <h3>四川大学锦江学院 / 视觉传达设计</h3>
+              <p>系统学习品牌设计、版式设计、书籍装帧、包装视觉、插画表现与数字媒体相关课程，持续积累平面与动态视觉作品。</p>
+            </div>
+            <div class="tools">品牌设计、包装设计、字体设计、信息设计</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <h2>Portfolio ready for review.</h2>
+        <div>
+          <div class="contact-list">
+            <a href="mailto:dropdone67@gmail.com">dropdone67@gmail.com</a>
+            <a href="tel:+8619828906075">19828906075</a>
+            <span>刘鑫宇 / 四川大学锦江学院 / 视觉传达设计</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!window.gsap || reduceMotion) {
+        document.documentElement.classList.add("motion-ready");
+        return;
+      }
+
+      const { gsap } = window;
+      gsap.defaults({ duration: 0.72, ease: "expo.out" });
+      document.documentElement.classList.add("motion-ready");
+
+      const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+      intro
+        .from(".brand-mark", { y: -14, autoAlpha: 0, duration: 0.5 })
+        .from(".nav-links a", { y: -10, autoAlpha: 0, stagger: 0.045, duration: 0.42 }, "<0.08")
+        .from(".kicker span", { y: 18, autoAlpha: 0, stagger: 0.06, duration: 0.55 }, "<0.04")
+        .from(".name-line", { y: 34, autoAlpha: 0, duration: 0.72 }, "<0.18")
+        .from("h1", { clipPath: "inset(0 0 100% 0)", y: 26, duration: 0.9 }, "<0.05")
+        .from(".intro-text, .availability", { y: 24, autoAlpha: 0, stagger: 0.09, duration: 0.68 }, "<0.22")
+        .from(".hero-visual", { x: 34, autoAlpha: 0, duration: 0.86 }, "<0.05")
+        .from(".poster-cell", { scale: 0.96, autoAlpha: 0, stagger: { amount: 0.35, from: "center" }, duration: 0.62 }, "<0.18");
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const target = entry.target;
+          revealObserver.unobserve(target);
+
+          if (target.classList.contains("work")) {
+            gsap.from(target, {
+              y: 42,
+              autoAlpha: 0,
+              duration: 0.78,
+              ease: "expo.out",
+              clearProps: "transform,opacity,visibility",
+            });
+            return;
+          }
+
+          gsap.from(target.querySelectorAll(".section-head > *, .info-row, .skill, .time-item, .contact-list > *"), {
+            y: 28,
+            autoAlpha: 0,
+            stagger: 0.055,
+            duration: 0.66,
+            ease: "expo.out",
+            clearProps: "transform,opacity,visibility",
+          });
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+
+      document.querySelectorAll(".section, .work, .contact").forEach((item) => revealObserver.observe(item));
+
+      document.querySelectorAll(".work").forEach((card) => {
+        const liftTo = gsap.quickTo(card, "y", { duration: 0.28, ease: "power3.out" });
+        card.addEventListener("mouseenter", () => {
+          liftTo(-8);
+          gsap.to(card, { boxShadow: "0 8px 0 rgba(230, 59, 46, 0.34)", duration: 0.28, ease: "power3.out", overwrite: "auto" });
+        });
+        card.addEventListener("mouseleave", () => {
+          liftTo(0);
+          gsap.to(card, { boxShadow: "0 0 0 rgba(230, 59, 46, 0)", duration: 0.28, ease: "power3.out", overwrite: "auto" });
+        });
+      });
+
+      const heroVisual = document.querySelector(".hero-visual");
+      const heroGrid = document.querySelector(".poster-grid");
+      const heroCells = gsap.utils.toArray(".poster-cell");
+
+      if (heroVisual && heroGrid && heroCells.length) {
+        const rotateXTo = gsap.quickTo(heroVisual, "rotationX", { duration: 0.5, ease: "power3.out" });
+        const rotateYTo = gsap.quickTo(heroVisual, "rotationY", { duration: 0.5, ease: "power3.out" });
+        const gridXTo = gsap.quickTo(heroGrid, "x", { duration: 0.48, ease: "power3.out" });
+        const gridYTo = gsap.quickTo(heroGrid, "y", { duration: 0.48, ease: "power3.out" });
+        const cueTo = gsap.quickTo(".interaction-cue", "autoAlpha", { duration: 0.24, ease: "power2.out" });
+
+        gsap.set(heroVisual, { transformPerspective: 1000, transformOrigin: "center" });
+        gsap.set(heroGrid, { transformOrigin: "center" });
+
+        const moveHero = (event) => {
+          const rect = heroVisual.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          rotateXTo(y * -7);
+          rotateYTo(x * 9);
+          gridXTo(x * 18);
+          gridYTo(y * 14);
+
+          heroCells.forEach((cell, index) => {
+            const depth = (index % 3) + 1;
+            gsap.to(cell, {
+              x: x * depth * 7,
+              y: y * depth * 6,
+              z: depth * 8,
+              duration: 0.46,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          });
+        };
+
+        const resetHero = () => {
+          rotateXTo(0);
+          rotateYTo(0);
+          gridXTo(0);
+          gridYTo(0);
+          cueTo(1);
+          gsap.to(heroCells, { x: 0, y: 0, z: 0, rotation: 0, scale: 1, duration: 0.56, ease: "expo.out", overwrite: "auto" });
+        };
+
+        const activateHero = () => {
+          cueTo(0.36);
+          const pulse = gsap.timeline({ defaults: { ease: "expo.out" } });
+          pulse
+            .to(heroCells, {
+              x: (index) => [14, -8, 18, -16, 10, -12][index] || 0,
+              y: (index) => [-10, 12, -14, 8, -12, 10][index] || 0,
+              rotation: (index) => [-1.5, 1, 1.8, -1, .8, -1.2][index] || 0,
+              scale: (index) => index === 2 ? 1.04 : 1.015,
+              duration: 0.28,
+              stagger: { amount: 0.12, from: "center" },
+              overwrite: "auto",
+            })
+            .to(heroCells, {
+              x: 0,
+              y: 0,
+              rotation: 0,
+              scale: 1,
+              duration: 0.62,
+              stagger: { amount: 0.18, from: "edges" },
+              ease: "expo.out",
+            });
+        };
+
+        heroVisual.addEventListener("pointerenter", () => cueTo(0.36));
+        heroVisual.addEventListener("pointermove", moveHero);
+        heroVisual.addEventListener("pointerleave", resetHero);
+        heroVisual.addEventListener("pointerdown", activateHero);
+        heroVisual.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          activateHero();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.superpowers/
+.impeccable/
+*.tmp
+Thumbs.db
+.DS_Store

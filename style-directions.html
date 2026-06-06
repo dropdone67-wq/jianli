@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>视觉传达设计简历方向选择</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #666666;
+      --paper: #f2f2ee;
+      --line: #d9d9d3;
+      --accent: #e63b2e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 48px 28px 64px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 7vw, 96px);
+      line-height: 0.94;
+      letter-spacing: 0;
+      max-width: 820px;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .directions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .direction {
+      min-height: 620px;
+      border: 1px solid var(--line);
+      background: #fbfbf8;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+
+    .direction header {
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview {
+      padding: 24px;
+      position: relative;
+      min-height: 410px;
+    }
+
+    .direction h2 {
+      margin: 0 0 16px;
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .direction p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .meta {
+      padding: 20px 22px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .tagline {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .a .preview {
+      background:
+        linear-gradient(90deg, transparent 0 23%, rgba(17,17,17,.08) 23% 23.4%, transparent 23.4% 100%),
+        #f8f8f4;
+    }
+
+    .a .big-type {
+      font-size: 78px;
+      line-height: 0.86;
+      font-weight: 900;
+      max-width: 260px;
+      margin-top: 28px;
+    }
+
+    .a .stamp {
+      position: absolute;
+      right: 24px;
+      bottom: 28px;
+      width: 120px;
+      height: 120px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      transform: rotate(-8deg);
+    }
+
+    .b {
+      background: #101010;
+      color: #f7f7f0;
+      border-color: #2a2a2a;
+    }
+
+    .b header,
+    .b .meta {
+      border-color: #2a2a2a;
+      color: #a6a6a0;
+    }
+
+    .b p { color: #b8b8b0; }
+
+    .b .preview {
+      background:
+        linear-gradient(135deg, rgba(230,59,46,.96), rgba(230,59,46,.14) 52%, transparent 52%),
+        #101010;
+    }
+
+    .b .poster-block {
+      position: absolute;
+      left: 26px;
+      bottom: 34px;
+      width: calc(100% - 52px);
+      border-top: 1px solid #f7f7f0;
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 90px;
+      gap: 18px;
+      align-items: end;
+    }
+
+    .b .poster-title {
+      font-size: 56px;
+      line-height: 0.92;
+      font-weight: 900;
+    }
+
+    .b .grid-mark {
+      height: 90px;
+      background:
+        linear-gradient(#f7f7f0 1px, transparent 1px),
+        linear-gradient(90deg, #f7f7f0 1px, transparent 1px);
+      background-size: 15px 15px;
+      opacity: .75;
+    }
+
+    .c .preview {
+      background: #ffffff;
+    }
+
+    .c .folio {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 130px 170px;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .c .tile {
+      border: 1px solid #151515;
+      padding: 14px;
+      display: flex;
+      align-items: flex-end;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .c .tile:nth-child(1) {
+      grid-row: span 2;
+      background: #d6e7e1;
+    }
+
+    .c .tile:nth-child(2) { background: #f4d353; }
+    .c .tile:nth-child(3) { background: #f5f5f2; }
+
+    .choice {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    @media (max-width: 960px) {
+      .intro,
+      .directions {
+        grid-template-columns: 1fr;
+      }
+
+      .direction {
+        min-height: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro">
+      <h1>视觉传达设计师简历，先选视觉语气</h1>
+      <p>下面是三种适合视觉传达方向的网页简历气质。你可以选 A、B 或 C，也可以说“偏 A 但更高级 / 偏 B 但更干净”。我会用你选的方向继续做完整网页简历。</p>
+    </section>
+
+    <section class="directions">
+      <article class="direction a">
+        <header><span>A</span><span>Swiss editorial</span></header>
+        <div class="preview">
+          <h2>理性、网格、招聘友好</h2>
+          <p>像一本精修过的作品集索引，适合品牌、版式、包装、视觉系统方向。</p>
+          <div class="big-type">VISUAL<br>COMM.</div>
+          <div class="stamp">PORT<br>FOLIO</div>
+        </div>
+        <div class="meta">
+          <span class="tagline">推荐：最稳，最像专业设计岗简历。</span>
+          <span>关键词：留白、强网格、黑白红、信息层级清楚。</span>
+        </div>
+      </article>
+
+      <article class="direction b">
+        <header><span>B</span><span>Poster impact</span></header>
+        <div class="preview">
+          <h2>更强烈、更作品展</h2>
+          <p>把简历做成一张可滚动的视觉海报，第一眼记忆点更强。</p>
+          <div class="poster-block">
+            <div class="poster-title">TYPE<br>IMAGE<br>SYSTEM</div>
+            <div class="grid-mark"></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="tagline">推荐：适合想显得更锋利、更有个人风格。</span>
+          <span>关键词：黑底、红色动势、大字、展览感。</span>
+        </div>
+      </article>
+
+      <article class="direction c">
+        <header><span>C</span><span>Gallery portfolio</span></header>
+        <div class="preview">
+          <h2>干净、柔和、作品优先</h2>
+          <p>弱化装饰，把作品、项目方法、能力结构排得像精品作品集。</p>
+          <div class="folio">
+            <div class="tile">Brand identity</div>
+            <div class="tile">Packaging</div>
+            <div class="tile">Typography</div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="tagline">推荐：适合有作品图，想让页面更耐看。</span>
+          <span>关键词：浅色、画廊、模块化、亲和但不普通。</span>
+        </div>
+      </article>
+    </section>
+
+    <p class="choice">请告诉我你选哪个方向：A / B / C，或者混合偏好。</p>
+  </main>
+</body>
+</html>
